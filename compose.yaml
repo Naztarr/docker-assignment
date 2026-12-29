@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    image: love-calculator:1.0
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_USERNAME: love_user
+      DB_PASSWORD: love_password
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - love-calculator-network
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: love_db
+      POSTGRES_USER: love_user
+      POSTGRES_PASSWORD: love_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - love-calculator-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U love_user -d love_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - love-calculator-network
+
+volumes:
+  love-calculator-data:
+
+networks:
+  love-calculator-network:
+    driver: bridge
