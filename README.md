@@ -78,7 +78,7 @@ The Dockerfile uses a multi-stage build.
 Build the image:
 
 ```bash
-docker build -t love-calculator:1.0 .
+docker build -t love-calculator:1.1 .
 ```
 
 Verify the image:
@@ -196,7 +196,7 @@ The Docker image is publicly available on Docker Hub.
 Pull the image:
 
 ```bash
-docker pull naztarr/love-calculator:1.0
+docker pull naztarr/love-calculator:1.1
 ```
 
 The image can also be run independently, although the complete application requires a PostgreSQL database.
