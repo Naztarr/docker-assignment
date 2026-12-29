@@ -18,17 +18,17 @@ public class LoveController {
     }
 
     @PostMapping("/calculate")
-    public LoveResponse calculateLove(
-            @RequestBody LoveRequest request) {
+    public LoveResponse calculateLove(@RequestBody LoveRequest request) {
 
         LoveCalculation calculation = loveService.calculateLove(
                 request.getFirstName(),
-                request.getLastName()
+                request.getSecondName()
         );
+
         return new LoveResponse(
                 calculation.getId(),
                 calculation.getFirstName(),
-                calculation.getLastName(),
+                calculation.getSecondName(),
                 calculation.getCompatibility(),
                 calculation.getMessage()
         );
@@ -59,7 +59,7 @@ public class LoveController {
         return new LoveResponse(
                 calculation.getId(),
                 calculation.getFirstName(),
-                calculation.getLastName(),
+                calculation.getSecondName(),
                 calculation.getCompatibility(),
                 calculation.getMessage()
         );

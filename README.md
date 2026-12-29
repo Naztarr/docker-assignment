@@ -34,7 +34,7 @@ This project demonstrates Docker image creation, containerisation, persistent st
 ```bash
 curl -X POST http://localhost:8080/api/love/calculate \
 -H "Content-Type: application/json" \
--d '{"firstName":"Chinaza","lastName":"Ada"}'
+-d '{"firstName":"Chinaza","secondName":"Ada"}'
 ```
 
 Example response:
@@ -43,7 +43,7 @@ Example response:
 {
   "id": 1,
   "firstName": "Chinaza",
-  "lastName": "Ada",
+  "secondName": "Ada",
   "compatibility": 42,
   "message": "There is room to grow!"
 }
@@ -54,7 +54,7 @@ The compatibility score is generated for demonstration purposes and does not rep
 ## 3. Project Structure
 
 ```text
-docker-assignment/
+love-calculator/
 ├── src/
 ├── .mvn/
 ├── mvnw

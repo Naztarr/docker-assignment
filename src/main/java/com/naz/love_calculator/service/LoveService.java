@@ -17,22 +17,24 @@ public class LoveService {
         this.loveRepository = loveRepository;
     }
 
-    public LoveCalculation calculateLove(String firstName, String lastName){
+    public LoveCalculation calculateLove(String firstName, String secondName) {
 
-//        Ensure consistent lowercase conversion regardless of the computer's default language settings
+        // Convert both names to lowercase consistently.
         String first = firstName.trim().toLowerCase(Locale.ROOT);
-        String last = lastName.trim().toLowerCase(Locale.ROOT);
+        String second = secondName.trim().toLowerCase(Locale.ROOT);
 
         String names;
-//        Make the calculation order-independent by comparing the strings lexicographically
-        if(first.compareTo(last) <= 0){
-            names = first + ":" + last;
+
+        // Make the calculation order-independent.
+        if (first.compareTo(second) <= 0) {
+            names = first + ":" + second;
         } else {
-            names = last + ":" + first;
+            names = second + ":" + first;
         }
 
-//        Returns a remainder from 0 to 100, even when the hash code is negative.
+        // Generate a score between 0 and 100.
         int score = Math.floorMod(names.hashCode(), 101);
+
         String message;
 
         if (score >= 80) {
@@ -46,10 +48,9 @@ public class LoveService {
         }
 
         LoveCalculation calculation =
-                new LoveCalculation(firstName, lastName, score, message);
+                new LoveCalculation(firstName, secondName, score, message);
 
         return loveRepository.save(calculation);
-
     }
 
     public List<LoveCalculation> getAllCalculations() {

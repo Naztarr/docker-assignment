@@ -9,22 +9,25 @@ public class LoveCalculation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String firstName;
-    private String lastName;
+
+    @Column(name = "second_name")
+    private String secondName;
 
     private Integer compatibility;
+
     private String message;
 
-    public LoveCalculation(String firstName, String lastName, Integer compatibility, String message) {
+    public LoveCalculation(String firstName, String secondName,
+                           Integer compatibility, String message) {
         this.firstName = firstName;
-        this.lastName = lastName;
+        this.secondName = secondName;
         this.compatibility = compatibility;
         this.message = message;
     }
 
-
     public LoveCalculation() {
-
     }
 
     public Long getId() {
@@ -39,12 +42,12 @@ public class LoveCalculation {
         this.firstName = firstName;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getSecondName() {
+        return secondName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setSecondName(String secondName) {
+        this.secondName = secondName;
     }
 
     public Integer getCompatibility() {
